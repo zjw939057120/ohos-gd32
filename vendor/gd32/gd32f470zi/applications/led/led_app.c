@@ -42,7 +42,7 @@
 #define LED_TASK_STACK_SIZE LOSCFG_BASE_CORE_TSK_DEFAULT_STACK_SIZE
 #define LED_BLINK_TICKS     500U
 
-/* LED1 (PA8, LED_GREEN) + LED2 (PE3, LED_BLUE) blink at 1 Hz, active high. */
+/* LED (PE2) blink at 1 Hz, active low. */
 static VOID *LedTask(UINT32 arg)
 {
     (void)arg;
@@ -66,7 +66,6 @@ static void LedExampleEntry(void)
     taskParam.pcName       = "LedTask";
     taskParam.usTaskPrio   = LED_TASK_PRIO;
 
-    printf("[LedExample] PA8/PE3 blink @ 1Hz\n");
     if (LOS_TaskCreate(&taskId, &taskParam) != LOS_OK) {
         printf("[LedExample] Failed to create LedTask!\n");
     }

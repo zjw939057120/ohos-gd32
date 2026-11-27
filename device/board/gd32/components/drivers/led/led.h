@@ -40,4 +40,4 @@ extern void LedToggle(void);
 }
 #endif
 #endif /* __cplusplus */
-#endif /* _LED_H */
+#endif

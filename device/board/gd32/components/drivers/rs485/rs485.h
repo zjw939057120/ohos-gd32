@@ -38,4 +38,4 @@ extern void Rs485En(bool set);
 }
 #endif /* __cplusplus */
 #endif /* __cplusplus */
-#endif /* _RS485_H */
+#endif

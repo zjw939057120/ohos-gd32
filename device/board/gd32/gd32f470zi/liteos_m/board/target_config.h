@@ -91,4 +91,4 @@ extern unsigned int __heap_size;
 
 #define LOS_KERNEL_TEST_NOT_SMOKE                           0
 
-#endif /* _TARGET_CONFIG_H */
+#endif

@@ -38,4 +38,4 @@ extern EVENT_CB_S g_shellInputEvent;
 }
 #endif /* __cplusplus */
 #endif /* __cplusplus */
-#endif /* _UART_H */
+#endif

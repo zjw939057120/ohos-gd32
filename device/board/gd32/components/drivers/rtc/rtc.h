@@ -42,4 +42,4 @@ int SetRtcTime(uint16_t year, uint8_t month, uint8_t date,
 }
 #endif
 #endif /* __cplusplus */
-#endif /* _RTC_H */
+#endif

@@ -21,43 +21,34 @@
 
 #include "led.h"
 
-/* LED1: PA8, LED2: PE3 */
-#define LED1_PORT           GPIOA
-#define LED1_PIN            GPIO_PIN_8
-#define LED2_PORT           GPIOE
-#define LED2_PIN            GPIO_PIN_3
+/* LED: PE2 */
+#define LED_PORT           GPIOE
+#define LED_PIN            GPIO_PIN_2
 
 void LedInit(void)
 {
-    /* enable GPIOA and GPIOE clocks */
-    rcu_periph_clock_enable(RCU_GPIOA);
+    /* enable GPIOE clocks */
     rcu_periph_clock_enable(RCU_GPIOE);
 
-    /* PA8 / PE3: push-pull output, no pull, 50MHz */
-    gpio_mode_set(LED1_PORT, GPIO_MODE_OUTPUT, GPIO_PUPD_NONE, LED1_PIN);
-    gpio_output_options_set(LED1_PORT, GPIO_OTYPE_PP, GPIO_OSPEED_50MHZ, LED1_PIN);
-    gpio_mode_set(LED2_PORT, GPIO_MODE_OUTPUT, GPIO_PUPD_NONE, LED2_PIN);
-    gpio_output_options_set(LED2_PORT, GPIO_OTYPE_PP, GPIO_OSPEED_50MHZ, LED2_PIN);
+    /* PE2: push-pull output, no pull, 50MHz */
+    gpio_mode_set(LED_PORT, GPIO_MODE_OUTPUT, GPIO_PUPD_NONE, LED_PIN);
+    gpio_output_options_set(LED_PORT, GPIO_OTYPE_PP, GPIO_OSPEED_50MHZ, LED_PIN);
 
-    /* LEDs off initially (active high) */
-    gpio_bit_reset(LED1_PORT, LED1_PIN);
-    gpio_bit_reset(LED2_PORT, LED2_PIN);
+    /* LEDs off initially (active low) */
+    gpio_bit_reset(LED_PORT, LED_PIN);
 }
 
 void LedOn(void)
 {
-    gpio_bit_set(LED1_PORT, LED1_PIN);
-    gpio_bit_set(LED2_PORT, LED2_PIN);
+    gpio_bit_reset(LED_PORT, LED_PIN);
 }
 
 void LedOff(void)
 {
-    gpio_bit_reset(LED1_PORT, LED1_PIN);
-    gpio_bit_reset(LED2_PORT, LED2_PIN);
+    gpio_bit_set(LED_PORT, LED_PIN);
 }
 
 void LedToggle(void)
 {
-    gpio_bit_toggle(LED1_PORT, LED1_PIN);
-    gpio_bit_toggle(LED2_PORT, LED2_PIN);
+    gpio_bit_toggle(LED_PORT, LED_PIN);
 }

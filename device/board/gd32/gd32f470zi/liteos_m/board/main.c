@@ -41,6 +41,7 @@ void HwInit(void){
 
 void HwInitAfter(void){
     RtcInit();
+    WdgtInit();
 #if (LOSCFG_USE_SHELL == 1)
     UartRxIrqRegister();
 #else

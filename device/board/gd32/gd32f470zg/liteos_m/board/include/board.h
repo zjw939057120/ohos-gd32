@@ -18,7 +18,8 @@
 
 #include "gd32f4xx.h"
 #include "gd32f4xx_libopt.h"
+#include <stdio.h>
 #include <stdint.h>
 #include <stdbool.h>
 
-#endif /* _BOARD_H */
+#endif
