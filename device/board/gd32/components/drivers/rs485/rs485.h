@@ -28,10 +28,20 @@ extern "C" {
 
 extern void Rs485Init(void);
 extern uint32_t Rs485Puts(uint8_t *str);
+extern uint32_t Rs485PutArray(uint8_t *buffer,uint32_t size);
 extern void Rs485RxIrqRegister(void);
 
 extern void Rs485EnInit(void);
 extern void Rs485En(bool set);
+
+#define RS485_QUEUE_MAX_LEN 10
+#define RS485_QUEUE_MAX_NODE_SIZE 10
+
+extern uint32_t Rs485QueueInit(void);
+extern uint32_t Rs485QueuePut(uint8_t *bufferAddr, uint32_t bufferSize,bool sync);
+extern uint32_t Rs485QueueGet(uint8_t *bufferAddr,uint32_t *bufferSize,bool sync);
+
+
 
 #ifdef __cplusplus
 #if __cplusplus

@@ -13,26 +13,6 @@
  * limitations under the License.
  */
 
-/*
- * LED blink application for GD32F470ZG, registered through the OHOS bootstrap.
- *
- * GPIO allocation (see docs/io_allocation.md):
- *   PA8  -> LED_GREEN  (active high, push-pull output)
- *   PE3  -> LED_BLUE   (active high, push-pull output)
- * Both LEDs are driven through the board LED driver (led.h: LedInit/LedOn/LedOff)
- * and blink together at 1 Hz: 500 ms on + 500 ms off.
- *
- * The LiteOS-M tick rate is 100 Hz (LOSCFG_BASE_CORE_TICK_PER_SECOND), so
- * 500 ms = 50 ticks; LOS_TaskDelay(50) on + LOS_TaskDelay(50) off gives one
- * cycle/second.
- *
- * APP_FEATURE_INIT() places LedExampleEntry into the .zinitcall.app.feature
- * init table. The bootstrap service (bootstrap_service.c, itself registered
- * via SYS_SERVICE_INIT) iterates that table on BOOT_SYS_COMPLETED -- reached
- * through OHOS_SystemInit() -> SAMGR_Bootstrap() at boot -- so the entry needs
- * no manual call, and it does not clash with the kernel testsuites' LosAppInit().
- */
-
 #include <stdio.h>
 #include "ohos_init.h"
 #include "los_task.h"

@@ -130,9 +130,9 @@ void rtc_setup(uint16_t year, uint8_t month, uint8_t date, uint8_t hour, uint8_t
 void rtc_show_time(void)
 {
     rtc_current_time_get(&rtc_initpara);  
-    printf("Current time: %0.2x%0.2x-%0.2x-%0.2x %0.2x:%0.2x:%0.2x\n\r", \
+    printf("RTC time: %0.2x%0.2x-%0.2x-%0.2x %0.2x:%0.2x:%0.2x\n\r", \
           RTC_BKP1, rtc_initpara.year, rtc_initpara.month, rtc_initpara.date, rtc_initpara.hour, rtc_initpara.minute, rtc_initpara.second);
-    SetSysTime();
+    SetCurrentTime();
 }
 
 /*!
@@ -141,7 +141,7 @@ void rtc_show_time(void)
     \param[out] none
     \retval     none
 */
-void SetSysTime(void)
+void SetCurrentTime(void)
 {
 	struct tm tm_time = {0};
 	struct timespec ts = {0};
@@ -162,6 +162,22 @@ void SetSysTime(void)
 	if (clock_settime(CLOCK_REALTIME, &ts) != 0) {
 		printf("sync time failed\n");
 	}
+}
+
+void GetCurrentTime(uint16_t *year, uint8_t *month, uint8_t *day, 
+                        uint8_t *hour, uint8_t *minute, uint8_t *second)
+{
+    time_t tv_time = 0;
+    struct tm tv_tm = {0};
+
+    tv_time = time(NULL);
+    localtime_r(&tv_time, &tv_tm);
+    *year = tv_tm.tm_year + 1900;
+    *month = tv_tm.tm_mon + 1;
+    *day = tv_tm.tm_mday;
+    *hour = tv_tm.tm_hour;
+    *minute = tv_tm.tm_min;
+    *second = tv_tm.tm_sec;
 }
 
 /**
@@ -227,7 +243,6 @@ int SetRtcTime(uint16_t year, uint8_t month, uint8_t date,
 
     rcu_all_reset_flag_clear();
 
-    SetSysTime();
+    SetCurrentTime();
     return 0;
 }
-

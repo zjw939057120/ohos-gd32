@@ -45,6 +45,7 @@ void HwInitAfter(void){
 #if (LOSCFG_USE_SHELL == 1)
     UartRxIrqRegister();
 #else
+    Rs485QueueInit();
     Rs485RxIrqRegister();
 #endif
 }
