@@ -28,7 +28,7 @@ extern "C" {
 
 extern void Rs485Init(void);
 extern uint32_t Rs485Puts(uint8_t *str);
-extern uint32_t Rs485PutArray(uint8_t *buffer,uint32_t size);
+extern uint32_t Rs485Puta(uint8_t *buffer,uint32_t size);
 extern void Rs485RxIrqRegister(void);
 
 extern void Rs485EnInit(void);

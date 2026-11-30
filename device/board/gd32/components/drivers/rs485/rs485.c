@@ -49,10 +49,10 @@ extern "C" {
 
 uint32_t Rs485Puts(uint8_t *str)
 {
-    return Rs485PutArray(str, strlen(str));
+    return Rs485Puta(str, strlen(str));
 }
 
-uint32_t Rs485PutArray(uint8_t *buffer,uint32_t size)
+uint32_t Rs485Puta(uint8_t *buffer,uint32_t size)
 {
     Rs485En(true);
     while (size--) {
@@ -82,10 +82,9 @@ void Rs485ReceiveHandler(void)
         // 清空空闲中断标志位
         usart_data_receive(RS485_UART);
         usart_flag_get(RS485_UART, USART_FLAG_IDLE);
-        UINT32 ret = Rs485QueuePut(rs485_rx_buf, RS485_QUEUE_MAX_NODE_SIZE, false);
+        UINT32 ret = Rs485QueuePut(rs485_rx_buf, rs485_rx_index, false);
         // 清空接收缓冲区
         rs485_rx_index = 0;
-        memset(rs485_rx_buf, 0, RS485_QUEUE_MAX_NODE_SIZE);
         if(ret != LOS_OK)
         {
             printf("Rs485QueuePut fail! 0x%x\n", ret);
