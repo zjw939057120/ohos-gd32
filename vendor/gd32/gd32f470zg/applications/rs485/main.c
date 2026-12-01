@@ -50,6 +50,9 @@ static uint16_t g_holdingRegs[MODBUS_HOLDING_REG_NUM] = {
     0x0009, 0x000A, 0x000B, 0x000C, 0x000D, 0x000E, 0x000F, 0x0010,
 };
 
+/* 本机从站地址 */
+static uint8_t modbusSlaveAddr = 1;
+
 /* Modbus RTU CRC16, 多项式 0xA001, 初值 0xFFFF */
 static uint16_t ModbusCrc16(const uint8_t *data, uint32_t len)
 {
@@ -98,7 +101,7 @@ static uint32_t ModbusProcess(uint8_t *req, uint32_t reqLen)
     }
 
     /* 非本机地址的帧直接忽略 */
-    if (req[0] != MODBUS_SLAVE_ADDR) {
+    if (req[0] != modbusSlaveAddr) {
         return 0;
     }
 
@@ -109,12 +112,12 @@ static uint32_t ModbusProcess(uint8_t *req, uint32_t reqLen)
         if (quantity == 0 || quantity > MODBUS_HOLDING_REG_NUM ||
             (uint32_t)startAddr + quantity > MODBUS_HOLDING_REG_NUM) {
             /* 异常应答: 非法数据地址 */
-            resp[0] = MODBUS_SLAVE_ADDR;
+            resp[0] = modbusSlaveAddr;
             resp[1] = MODBUS_FC_READ_HOLDINGS | MODBUS_FC_EXCEPTION;
             resp[2] = MODBUS_EX_ILLEGAL_ADDRESS;
             respLen = 3;
         } else {
-            resp[0] = MODBUS_SLAVE_ADDR;
+            resp[0] = modbusSlaveAddr;
             resp[1] = MODBUS_FC_READ_HOLDINGS;
             resp[2] = (uint8_t)(quantity * 2);
             for (i = 0; i < quantity; i++) {
@@ -125,7 +128,7 @@ static uint32_t ModbusProcess(uint8_t *req, uint32_t reqLen)
         }
     } else {
         /* 异常应答: 非法功能码 */
-        resp[0] = MODBUS_SLAVE_ADDR;
+        resp[0] = modbusSlaveAddr;
         resp[1] = (uint8_t)(req[1] | MODBUS_FC_EXCEPTION);
         resp[2] = MODBUS_EX_ILLEGAL_FUNCTION;
         respLen = 3;
@@ -144,6 +147,9 @@ static uint32_t ModbusProcess(uint8_t *req, uint32_t reqLen)
 static VOID *Rs485Task(UINT32 arg)
 {
     uint32_t ret = 0;
+    modbusSlaveAddr = KeyGet();
+    printf("modbusSlaveAddr: %d\n", modbusSlaveAddr);
+
     while (1) {
         bufferSize = RS485_QUEUE_MAX_NODE_SIZE;
         ret = Rs485QueueGet(bufferAddr, &bufferSize, true);

@@ -31,6 +31,7 @@ unsigned int LosShellInit(void);
 extern void OHOS_SystemInit(void);
 
 void HwInit(void){
+    KeyInit();
 #if (LOSCFG_USE_SHELL == 1)
     UartInit();
 #else

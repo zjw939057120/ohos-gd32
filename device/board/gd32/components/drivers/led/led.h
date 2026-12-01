@@ -25,11 +25,6 @@ extern "C" {
 #endif
 #endif
 
-/*
- * Board LEDs (active high -- a high level lights the LED):
- *   LED1 -> PA8
- *   LED2 -> PE3
- */
 extern void LedInit(void);
 extern void LedOn(void);
 extern void LedOff(void);
