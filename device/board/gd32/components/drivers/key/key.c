@@ -36,10 +36,11 @@
 
 void KeyInit(void)
 {
-    /* enable the button GPIO clock */
+    /* 使能GPIOC、GPIOF时钟 */
     rcu_periph_clock_enable(RCU_GPIOC);
     rcu_periph_clock_enable(RCU_GPIOF);
-    /* configure button pin as input */
+
+    /* 配置为输入，内部上拉，active low */
     gpio_mode_set(RS485_ADDR_1_PORT, GPIO_MODE_INPUT, GPIO_PUPD_PULLUP, RS485_ADDR_1_PIN);
     gpio_mode_set(RS485_ADDR_2_PORT, GPIO_MODE_INPUT, GPIO_PUPD_PULLUP, RS485_ADDR_2_PIN);
     gpio_mode_set(RS485_ADDR_3_PORT, GPIO_MODE_INPUT, GPIO_PUPD_PULLUP, RS485_ADDR_3_PIN);
