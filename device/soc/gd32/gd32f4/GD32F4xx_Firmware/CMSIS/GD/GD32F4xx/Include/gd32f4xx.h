@@ -60,6 +60,10 @@
 #if !defined  (HXTAL_VALUE)
 #if defined (GD32F470_HXTAL_8M)
 #define HXTAL_VALUE    ((uint32_t)8000000)
+#elif defined (GD32F470_HXTAL_25M)
+#define HXTAL_VALUE    ((uint32_t)25000000)
+#elif defined (GD32F470_HXTAL_26M)
+#define HXTAL_VALUE    ((uint32_t)26000000)
 #else
 #define HXTAL_VALUE    ((uint32_t)25000000)
 #endif

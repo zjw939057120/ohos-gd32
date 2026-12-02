@@ -31,7 +31,10 @@ unsigned int LosShellInit(void);
 extern void OHOS_SystemInit(void);
 
 void HwInit(void){
+#ifdef DRIVERS_USE_KEY
+    // 初始化按键
     KeyInit();
+#endif
 #if (LOSCFG_USE_SHELL == 1)
     UartInit();
 #else
@@ -41,8 +44,14 @@ void HwInit(void){
 }
 
 void HwInitAfter(void){
+#ifdef DRIVERS_USE_RTC
+    // 初始化RTC
     RtcInit();
+#endif
+#ifdef DRIVERS_USE_WDT
+    // 初始化WDT
     WdgtInit();
+#endif
 #if (LOSCFG_USE_SHELL == 1)
     UartRxIrqRegister();
 #else

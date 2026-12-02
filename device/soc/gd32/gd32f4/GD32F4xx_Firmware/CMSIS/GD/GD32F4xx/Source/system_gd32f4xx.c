@@ -63,11 +63,15 @@
 #endif
 
 #if defined (GD32F470)
-/* The board selects the HXTAL frequency with -DGD32F470_HXTAL_8M (8 MHz crystal).
- * Default is 25 MHz. Both paths lock the PLL to 240 MHz; only the PLL source
- * divider differs (system_clock_240m_8m_hxtal vs _25m_hxtal). */
+/* The board selects the HXTAL frequency with -DGD32F470_HXTAL_8M / _25M / _26M.
+ * Default is 25 MHz. All paths lock the PLL to 240 MHz; only the PLL source
+ * divider differs (system_clock_240m_8m_hxtal / _25m_hxtal / _26m_hxtal). */
 #if defined (GD32F470_HXTAL_8M)
 #define __SYSTEM_CLOCK_240M_PLL_8M_HXTAL        (uint32_t)(240000000)
+#elif defined (GD32F470_HXTAL_25M)
+#define __SYSTEM_CLOCK_240M_PLL_25M_HXTAL        (uint32_t)(240000000)
+#elif defined (GD32F470_HXTAL_26M)
+#define __SYSTEM_CLOCK_240M_PLL_26M_HXTAL        (uint32_t)(240000000)
 #else
 #define __SYSTEM_CLOCK_240M_PLL_25M_HXTAL        (uint32_t)(240000000)
 #endif
@@ -163,6 +167,9 @@ static void system_clock_240m_8m_hxtal(void);
 #elif defined (__SYSTEM_CLOCK_240M_PLL_25M_HXTAL)
 uint32_t SystemCoreClock = __SYSTEM_CLOCK_240M_PLL_25M_HXTAL;
 static void system_clock_240m_25m_hxtal(void);
+#elif defined (__SYSTEM_CLOCK_240M_PLL_26M_HXTAL)
+uint32_t SystemCoreClock = __SYSTEM_CLOCK_240M_PLL_26M_HXTAL;
+static void system_clock_240m_26m_hxtal(void);
 #endif /* __SYSTEM_CLOCK_IRC16M */
 
 /* configure the system clock */
@@ -266,7 +273,9 @@ static void system_clock_config(void)
     system_clock_240m_8m_hxtal();
 #elif defined (__SYSTEM_CLOCK_240M_PLL_25M_HXTAL)
     system_clock_240m_25m_hxtal();
-#endif /* __SYSTEM_CLOCK_IRC16M */   
+#elif defined (__SYSTEM_CLOCK_240M_PLL_26M_HXTAL)
+    system_clock_240m_26m_hxtal();
+#endif /* __SYSTEM_CLOCK_IRC16M */
 }
 
 #ifdef __SYSTEM_CLOCK_IRC16M
@@ -1189,6 +1198,83 @@ static void system_clock_240m_25m_hxtal(void)
     /* Configure the main PLL, PSC = 25, PLL_N = 480, PLL_P = 2, PLL_Q = 10 */ 
     RCU_PLL = (25U | (480U << 6U) | (((2U >> 1U) - 1U) << 16U) |
                    (RCU_PLLSRC_HXTAL) | (10U << 24U));
+
+    /* enable PLL */
+    RCU_CTL |= RCU_CTL_PLLEN;
+
+    /* wait until PLL is stable */
+    while(0U == (RCU_CTL & RCU_CTL_PLLSTB)){
+    }
+    
+    /* Enable the high-drive to extend the clock frequency to 240 Mhz */
+    PMU_CTL |= PMU_CTL_HDEN;
+    while(0U == (PMU_CS & PMU_CS_HDRF)){
+    }
+    
+    /* select the high-drive mode */
+    PMU_CTL |= PMU_CTL_HDS;
+    while(0U == (PMU_CS & PMU_CS_HDSRF)){
+    } 
+
+    reg_temp = RCU_CFG0;
+    /* select PLL as system clock */
+    reg_temp &= ~RCU_CFG0_SCS;
+    reg_temp |= RCU_CKSYSSRC_PLLP;
+    RCU_CFG0 = reg_temp;
+
+    /* wait until PLL is selected as system clock */
+    while(0U == (RCU_CFG0 & RCU_SCSS_PLLP)){
+    }
+}
+
+#elif defined (__SYSTEM_CLOCK_240M_PLL_26M_HXTAL)
+/*!
+    \brief      configure the system clock to 240M by PLL which selects HXTAL(26M) as its clock source
+    \param[in]  none
+    \param[out] none
+    \retval     none
+*/
+static void system_clock_240m_26m_hxtal(void)
+{
+    uint32_t timeout = 0U;
+    uint32_t stab_flag = 0U;
+    __IO uint32_t reg_temp;
+
+    /* enable HXTAL */
+    RCU_CTL |= RCU_CTL_HXTALEN;
+
+    /* wait until HXTAL is stable or the startup time is longer than HXTAL_STARTUP_TIMEOUT */
+    do{
+        timeout++;
+        stab_flag = (RCU_CTL & RCU_CTL_HXTALSTB);
+    }while((0U == stab_flag) && (HXTAL_STARTUP_TIMEOUT != timeout));
+
+    /* if fail */
+    if(0U == (RCU_CTL & RCU_CTL_HXTALSTB)){
+        while(0U == (RCU_CTL & RCU_CTL_HXTALSTB))
+        {
+        }
+    }
+        
+    RCU_APB1EN |= RCU_APB1EN_PMUEN;
+    PMU_CTL |= PMU_CTL_LDOVS;
+
+    /* HXTAL is stable */
+    /* AHB = SYSCLK */
+    RCU_CFG0 |= RCU_AHB_CKSYS_DIV1;
+    /* APB2 = AHB/2 */
+    RCU_CFG0 |= RCU_APB2_CKAHB_DIV2;
+    /* APB1 = AHB/4 */
+    RCU_CFG0 |= RCU_APB1_CKAHB_DIV4;
+
+    /*********************************************************
+     * 26M HXTAL -> PLLP = 240M
+     * PLLM = 13, PLLN = 240, PLLP = 2, PLLQ = 10
+     * Formula: SYSCLK = HXTAL / PLLM * PLLN / PLLP
+     * 26 / 13 * 240 / 2 = 240MHz
+     *********************************************************/
+    RCU_PLL = (13U | (240U << 6U) | (((2U >> 1U) - 1U) << 16U) |
+                (RCU_PLLSRC_HXTAL) | (10U << 24U));
 
     /* enable PLL */
     RCU_CTL |= RCU_CTL_PLLEN;
