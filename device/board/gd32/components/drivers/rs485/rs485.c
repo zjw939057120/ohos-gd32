@@ -54,13 +54,17 @@ uint32_t Rs485Puts(uint8_t *str)
 
 uint32_t Rs485Puta(uint8_t *buffer,uint32_t size)
 {
+    uint32_t send_cnt = size;
+
     Rs485En(true);
     while (size--) {
         usart_data_transmit(RS485_UART, (uint16_t)*buffer++);
         while(RESET == usart_flag_get(RS485_UART, USART_FLAG_TBE));
     }
+
+    while(RESET == usart_flag_get(RS485_UART, USART_FLAG_TC));
     Rs485En(false);
-    return size;
+    return send_cnt;
 }
 
 uint8_t rs485_rx_buf[RS485_QUEUE_MAX_NODE_SIZE];/* 接收缓冲区 */
