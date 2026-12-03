@@ -24,6 +24,7 @@ if (ohos_kernel_type == "liteos_m") {
       "key",
       "rtt",
       "power",
+      "cm1106s",
      ]
   }
 }

@@ -70,6 +70,12 @@ void HwInitAfter(void){
     Rs485RxIrqRegister();
 #endif
 
+#ifdef DRIVERS_USE_CM1106S
+    // 初始化CM1106S
+    Cm1106sInit();
+    Cm1106sQueueInit();
+    Cm1106sRxIrqRegister();
+#endif
 }
 
 /*****************************************************************************

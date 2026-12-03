@@ -16,5 +16,6 @@ group("applications") {
     "led",
     #"helloworld",
     "rs485",
+    "sensor",
   ]
 }
