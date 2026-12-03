@@ -15,7 +15,10 @@ import("//kernel/liteos_m/liteos.gni")
 
 module_name = get_path_info(rebase_path("."), "name")
 kernel_module(module_name) {
-  sources = [ "main.c" ]
+  sources = [ 
+    "cm1106s.c",
+    "y01v2.c",
+   ]
 
   include_dirs = [
     "//commonlibrary/utils_lite/include", # ohos_init.h

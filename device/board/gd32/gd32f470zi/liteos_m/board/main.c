@@ -76,6 +76,14 @@ void HwInitAfter(void){
     Cm1106sQueueInit();
     Cm1106sRxIrqRegister();
 #endif
+
+#ifdef DRIVERS_USE_Y01V2
+    // 初始化Y01V2
+    Y01v2Init();
+    Y01v2QueueInit();
+    Y01v2RxIrqRegister();
+#endif
+
 }
 
 /*****************************************************************************

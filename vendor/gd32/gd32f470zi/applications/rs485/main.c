@@ -189,7 +189,6 @@ static VOID *Rs485Task(UINT32 arg)
             LOS_TaskDelay(1000);
             continue;
         }
-        Cm1106sPuta(bufferAddr, bufferSize);
         ModbusProcess(bufferAddr, bufferSize);
     }
     return NULL;

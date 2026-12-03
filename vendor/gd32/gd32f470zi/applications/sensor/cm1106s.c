@@ -18,11 +18,11 @@
 #include "los_task.h"
 #include "cm1106s.h"
 
-#define SENSOR_TASK_PRIO       11
-#define SENSOR_TASK_STACK_SIZE LOSCFG_BASE_CORE_TSK_DEFAULT_STACK_SIZE
+#define CM1106S_TASK_PRIO       11
+#define CM1106S_TASK_STACK_SIZE LOSCFG_BASE_CORE_TSK_DEFAULT_STACK_SIZE
 
-static uint8_t Cm1106sBufferAddr[CM1106S_QUEUE_MAX_NODE_SIZE];  /* 接收缓冲区 */
-static uint32_t Cm1106sBufferSize = 0;            /* 接收缓冲区大小 */
+static uint8_t BufferAddr[CM1106S_QUEUE_MAX_NODE_SIZE];  /* 接收缓冲区 */
+static uint32_t BufferSize = 0;            /* 接收缓冲区大小 */
 
 static uint32_t Cm1106sProcess(uint8_t *req, uint32_t reqLen)
 {
@@ -35,14 +35,14 @@ static VOID *Cm1106sTask(UINT32 arg)
     uint32_t ret = 0;
 
     while (1) {
-        Cm1106sBufferSize = CM1106S_QUEUE_MAX_NODE_SIZE;
-        ret = Cm1106sQueueGet(Cm1106sBufferAddr, &Cm1106sBufferSize, true);
+        BufferSize = CM1106S_QUEUE_MAX_NODE_SIZE;
+        ret = Cm1106sQueueGet(BufferAddr, &BufferSize, true);
         if (ret != LOS_OK) {
-            printf("[SensorApp] Failed to get data from queue! 0x%x\n", ret);
+            printf("[Cm1106sApp] Failed to get data from queue! 0x%x\n", ret);
             LOS_TaskDelay(1000);
             continue;
         }
-        Cm1106sProcess(Cm1106sBufferAddr, Cm1106sBufferSize);
+        Cm1106sProcess(BufferAddr, BufferSize);
     }
     return NULL;
 }
@@ -53,13 +53,15 @@ static void Cm1106sEntry(void)
     TSK_INIT_PARAM_S taskParam = {0};
 
     taskParam.pfnTaskEntry = Cm1106sTask;
-    taskParam.uwStackSize  = SENSOR_TASK_STACK_SIZE;
+    taskParam.uwStackSize  = CM1106S_TASK_STACK_SIZE;
     taskParam.pcName       = "Cm1106sTask";
-    taskParam.usTaskPrio   = SENSOR_TASK_PRIO;
+    taskParam.usTaskPrio   = CM1106S_TASK_PRIO;
 
     if (LOS_TaskCreate(&taskId, &taskParam) != LOS_OK) {
-        printf("[SensorApp] Failed to create Cm1106sTask!\n");
+        printf("[Cm1106sApp] Failed to create Cm1106sTask!\n");
     }
 }
 
+#ifdef DRIVERS_USE_CM1106S
 APP_FEATURE_INIT(Cm1106sEntry);
+#endif
