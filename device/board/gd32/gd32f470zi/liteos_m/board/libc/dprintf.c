@@ -34,6 +34,16 @@ static void dputs(char const *s, int (*pFputc)(int n, FILE *cookie), void *cooki
 
 int printf(char const *fmt, ...)
 {
+#ifdef DRIVERS_USE_RTT
+  int r;
+  va_list ParamList;
+
+  va_start(ParamList, fmt);
+  r = SEGGER_RTT_vprintf(0, fmt, &ParamList);
+  va_end(ParamList);
+  return r;
+#else
+
 #define BUFSIZE  256
     char buf[BUFSIZE] = { 0 };
     va_list ap;
@@ -50,4 +60,6 @@ int printf(char const *fmt, ...)
     Rs485Puts(buf);
 #endif
     return len;
+
+#endif    
 }

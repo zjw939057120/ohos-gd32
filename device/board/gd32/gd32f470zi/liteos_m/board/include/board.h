@@ -21,7 +21,9 @@
 #include <stdio.h>
 #include <stdint.h>
 #include <stdbool.h>
+#include <string.h>
 
+#define DRIVERS_USE_RTT
 #define DRIVERS_USE_KEY
 // #define DRIVERS_USE_RTC
 #define DRIVERS_USE_WDT

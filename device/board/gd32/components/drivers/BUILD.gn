@@ -21,7 +21,8 @@ if (ohos_kernel_type == "liteos_m") {
       "led",
       "uart",
       "rs485",
-      "key"
+      "key",
+      "rtt",
      ]
   }
 }
