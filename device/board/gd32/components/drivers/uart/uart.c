@@ -23,7 +23,7 @@ extern "C" {
 #endif
 #endif
 
-/* USART TX/RX pins on GPIOA, alternate function 7 */
+/* USART0 on PA9 (TX) / PA10 (RX), AF7, 9600 8N1 */
 #define CONSOLE_UART                         USART0
 #define CONSOLE_UART_RCU                     RCU_USART0
 #define CONSOLE_UART_IRQ                     USART0_IRQn

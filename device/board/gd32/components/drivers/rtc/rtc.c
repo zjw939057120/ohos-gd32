@@ -44,7 +44,7 @@ int RtcInit(void)
         is executed or data in RCU_BDCTL is lost due to Vbat feeding) */
         
         uint16_t year = 0, month = 0, day = 0, hour = 0, minute = 0, second = 0;
-        parse_compile_time(&year, &month, &day, &hour, &minute, &second);
+        ParseCompileTime(&year, &month, &day, &hour, &minute, &second);
         rtc_setup(year, month, day, hour, minute, second);
     }else{
         /* detect the reset source */
@@ -190,7 +190,7 @@ void GetCurrentTime(uint16_t *year, uint8_t *month, uint8_t *day,
  * @param minute 分钟指针
  * @param second 秒指针
  */
-void parse_compile_time(uint16_t *year, uint8_t *month, uint8_t *day, 
+void ParseCompileTime(uint16_t *year, uint8_t *month, uint8_t *day, 
                         uint8_t *hour, uint8_t *minute, uint8_t *second) {
     const char *date_str = __DATE__; // 格式: "Mmm dd yyyy"
     const char *time_str = __TIME__; // 格式: "hh:mm:ss"

@@ -19,6 +19,7 @@
 #include "los_debug.h"
 #include <ohos_init.h>
 #include "core_main.h"
+#include "board.h"
 
 unsigned int LosShellInit(void);
 
@@ -31,10 +32,17 @@ unsigned int LosShellInit(void);
 extern void OHOS_SystemInit(void);
 
 void HwInit(void){
+#ifdef DRIVERS_USE_POWER
+    // 初始化电源
+    PowerInit();
+#endif
+
 #ifdef DRIVERS_USE_KEY
     // 初始化按键
     KeyInit();
 #endif
+
+// 初始化UART
 #if (LOSCFG_USE_SHELL == 1)
     UartInit();
 #else
@@ -48,16 +56,20 @@ void HwInitAfter(void){
     // 初始化RTC
     RtcInit();
 #endif
+
 #ifdef DRIVERS_USE_WDT
     // 初始化WDT
     WdgtInit();
 #endif
+
+// 初始化UART中断
 #if (LOSCFG_USE_SHELL == 1)
     UartRxIrqRegister();
 #else
     Rs485QueueInit();
     Rs485RxIrqRegister();
 #endif
+
 }
 
 /*****************************************************************************

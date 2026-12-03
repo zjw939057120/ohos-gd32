@@ -23,6 +23,7 @@ if (ohos_kernel_type == "liteos_m") {
       "rs485",
       "key",
       "rtt",
+      "power",
      ]
   }
 }

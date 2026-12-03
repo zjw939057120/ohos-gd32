@@ -24,6 +24,7 @@
 #include <string.h>
 
 #define DRIVERS_USE_RTT
+#define DRIVERS_USE_POWER
 #define DRIVERS_USE_KEY
 // #define DRIVERS_USE_RTC
 #define DRIVERS_USE_WDT

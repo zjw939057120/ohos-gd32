@@ -13,13 +13,6 @@
  * limitations under the License.
  */
 
-/*
- * Debug console UART driver for GD32F470VG.
- * USART0 on PA9 (TX) / PA10 (RX), AF7, 115200 8N1.
- * Output goes through UartPutc (used by libc/dprintf.c printf); shell input
- * arrives via the USART0 RBNE interrupt which signals g_shellInputEvent.
- */
-
 #include "rs485.h"
 #include "los_interrupt.h"
 #include "los_event.h"
@@ -31,7 +24,7 @@ extern "C" {
 #endif
 #endif
 
-/* RS485 TX/RX pins on GPIOA, alternate function 7 */
+/* USART0 on PA9 (TX) / PA10 (RX), AF7, 9600 8N1 */
 #define RS485_UART                         USART0
 #define RS485_UART_RCU                     RCU_USART0
 #define RS485_UART_IRQ                     USART0_IRQn
@@ -86,7 +79,8 @@ void Rs485ReceiveHandler(void)
         // 清空空闲中断标志位
         usart_data_receive(RS485_UART);
         usart_flag_get(RS485_UART, USART_FLAG_IDLE);
-        UINT32 ret = Rs485QueuePut(rs485_rx_buf, rs485_rx_index, false);
+        UINT32 ret = LOS_OK;
+        ret = Rs485QueuePut(rs485_rx_buf, rs485_rx_index, false);
         // 清空接收缓冲区
         rs485_rx_index = 0;
         if(ret != LOS_OK)

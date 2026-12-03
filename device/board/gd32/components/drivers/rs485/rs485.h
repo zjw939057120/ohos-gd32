@@ -41,8 +41,6 @@ extern uint32_t Rs485QueueInit(void);
 extern uint32_t Rs485QueuePut(uint8_t *bufferAddr, uint32_t bufferSize,bool sync);
 extern uint32_t Rs485QueueGet(uint8_t *bufferAddr,uint32_t *bufferSize,bool sync);
 
-
-
 #ifdef __cplusplus
 #if __cplusplus
 }

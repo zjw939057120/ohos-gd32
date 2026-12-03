@@ -35,7 +35,7 @@ void rtc_setup(uint16_t year, uint8_t month, uint8_t date, uint8_t hour, uint8_t
 void SetCurrentTime(void);
 void GetCurrentTime(uint16_t *year, uint8_t *month, uint8_t *day, 
                         uint8_t *hour, uint8_t *minute, uint8_t *second);
-void parse_compile_time(uint16_t *year, uint8_t *month, uint8_t *day, 
+void ParseCompileTime(uint16_t *year, uint8_t *month, uint8_t *day, 
                         uint8_t *hour, uint8_t *minute, uint8_t *second);
 int SetRtcTime(uint16_t year, uint8_t month, uint8_t date,
                      uint8_t hour, uint8_t minute, uint8_t second);
