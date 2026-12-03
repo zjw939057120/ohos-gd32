@@ -18,6 +18,7 @@ kernel_module(module_name) {
   sources = [ 
     "cm1106s.c",
     "y01v2.c",
+    "sc11ch20.c",
    ]
 
   include_dirs = [

@@ -84,6 +84,12 @@ void HwInitAfter(void){
     Y01v2RxIrqRegister();
 #endif
 
+#ifdef DRIVERS_USE_SC11CH20
+    // 初始化SC11CH20
+    Sc11ch20Init();
+    Sc11ch20QueueInit();
+    Sc11ch20RxIrqRegister();
+#endif
 }
 
 /*****************************************************************************

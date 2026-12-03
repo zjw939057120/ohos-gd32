@@ -26,6 +26,7 @@ if (ohos_kernel_type == "liteos_m") {
       "power",
       "cm1106s",
       "y01v2",
+      "sc11ch20",
      ]
   }
 }

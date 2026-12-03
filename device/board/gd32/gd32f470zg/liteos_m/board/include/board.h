@@ -28,7 +28,8 @@
 #define DRIVERS_USE_KEY
 // #define DRIVERS_USE_RTC
 #define DRIVERS_USE_WDT
-#define DRIVERS_USE_CM1106S
-#define DRIVERS_USE_Y01V2
+// #define DRIVERS_USE_CM1106S
+// #define DRIVERS_USE_Y01V2
+#define DRIVERS_USE_SC11CH20
 
 #endif
