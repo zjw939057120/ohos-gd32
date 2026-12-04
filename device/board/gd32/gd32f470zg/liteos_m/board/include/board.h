@@ -13,17 +13,25 @@
  * limitations under the License.
  */
 
-#ifndef _SOC_H
-#define _SOC_H
+#ifndef __BOARD_H
+#define __BOARD_H
 
 #include "gd32f4xx.h"
+#include "gd32f4xx_libopt.h"
+#include <stdio.h>
+#include <stdint.h>
+#include <stdbool.h>
+#include <string.h>
 
-/* GD32F470ZI system clock: 240MHz from 8MHz HXTAL
- * (system_clock_240m_8m_hxtal in system_gd32f4xx.c) */
 #define SYSCLK_FREQ        240000000
 
-/* Debug console on USART0 (PA9 TX / PA10 RX) */
-#define UART0_BAUDRATE     115200
-#define Uart0_Rx_IRQn      USART0_IRQn
+#define DRIVERS_USE_RTT
+#define DRIVERS_USE_POWER
+#define DRIVERS_USE_KEY
+// #define DRIVERS_USE_RTC
+#define DRIVERS_USE_WDT
+#define DRIVERS_USE_CM1106S
+#define DRIVERS_USE_Y01V2
+// #define DRIVERS_USE_SC11CH20
 
-#endif /* _SOC_H */
+#endif

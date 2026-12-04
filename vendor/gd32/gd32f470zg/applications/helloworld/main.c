@@ -13,28 +13,13 @@
  * limitations under the License.
  */
 
-/*
- * Hello World sample application for GD32F470ZG.
- * Prints "Hello World!" on the debug console (USART0, PA9 TX / PA10 RX) once
- * per second.
- *
- * The LiteOS-M tick rate is 100 Hz (LOSCFG_BASE_CORE_TICK_PER_SECOND), so
- * 1000 ms = 100 ticks.
- *
- * APP_FEATURE_INIT() places HelloWorldEntry into the .zinitcall.app.feature
- * init table. The bootstrap service (bootstrap_service.c, itself registered
- * via SYS_SERVICE_INIT) iterates that table on BOOT_SYS_COMPLETED -- reached
- * through OHOS_SystemInit() -> SAMGR_Bootstrap() at boot -- so the entry needs
- * no manual call.
- */
-
 #include <stdio.h>
 #include "ohos_init.h"
 #include "los_task.h"
 
 #define HELLO_TASK_PRIO       11
 #define HELLO_TASK_STACK_SIZE LOSCFG_BASE_CORE_TSK_DEFAULT_STACK_SIZE
-#define HELLO_INTERVAL_TICKS  100U /* 1000 ms at the 100 Hz tick rate */
+#define HELLO_INTERVAL_TICKS  3000U
 
 static VOID *HelloTask(UINT32 arg)
 {

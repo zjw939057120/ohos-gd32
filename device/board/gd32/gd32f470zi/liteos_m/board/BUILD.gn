@@ -27,16 +27,13 @@ kernel_module(module_name) {
 
   sources = [
     "main.c",
-    "startup_gd32f450_470.S",
-    "driver/uart.c",
-    "driver/led.c",
+    "${ohos_root_path}device/board/gd32/components/startup/startup_gd32f450_470.S",
     "libc/dprintf.c",
   ]
 
   include_dirs = [
     ".",
     "include",
-    "driver",
     "libc",
   ]
 }
@@ -45,15 +42,31 @@ config("public") {
   include_dirs = [
     ".",
     "include",
-    "driver",
     "libc",
   ]
 
   ldflags = [
     "-nostartfiles",
-    "-Wl,-T" + rebase_path("gd32f470xI_flash.ld"),
+    "-Wl,-T" + rebase_path("${ohos_root_path}device/board/gd32/components/lds/gd32f470xI_flash.ld"),
     "-nostdlib",
   ]
+
+  if (build_xts) {
+    lib_dirs = [ "$root_out_dir/libs" ]
+    ldflags += [
+      "-Wl,--whole-archive",
+      "-lbroadcast",
+      "-lhctest",
+      "-lmodule_ActsBootstrapTest",
+      "-lmodule_ActsHieventLiteTest",
+      "-lmodule_ActsDfxFuncTest",
+      "-lmodule_ActsParameterTest",
+      "-lmodule_ActsSamgrTest",
+      "-lhuks_test_common",
+      "-Wl,--no-whole-archive",
+    ]
+    defines = [ "BUILD_XTS=1" ]
+  }
 
   libs = [
     "nosys",

@@ -13,11 +13,11 @@
  * limitations under the License.
  */
 
-#ifndef _UART_H
-#define _UART_H
+#ifndef __LED_H
+#define __LED_H
 
-#include "los_event.h"
 #include "los_compiler.h"
+#include "board.h"
 
 #ifdef __cplusplus
 #if __cplusplus
@@ -25,16 +25,14 @@ extern "C" {
 #endif
 #endif
 
-extern VOID UartInit(VOID);
-extern INT32 UartPutc(INT32 c, VOID *file);
-extern INT32 UartGetc(VOID);
-extern VOID UartRxIrqRegister(VOID);
-
-extern EVENT_CB_S g_shellInputEvent;
+extern void LedInit(void);
+extern void LedOn(void);
+extern void LedOff(void);
+extern void LedToggle(void);
 
 #ifdef __cplusplus
 #if __cplusplus
 }
+#endif
 #endif /* __cplusplus */
-#endif /* __cplusplus */
-#endif /* _UART_H */
+#endif

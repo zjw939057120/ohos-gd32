@@ -13,26 +13,6 @@
  * limitations under the License.
  */
 
-/*
- * LED blink application for GD32F470ZI, registered through the OHOS bootstrap.
- *
- * GPIO allocation (see docs/io_allocation.md):
- *   PA8  -> LED_GREEN  (active high, push-pull output)
- *   PE3  -> LED_BLUE   (active high, push-pull output)
- * Both LEDs are driven through the board LED driver (led.h: LedInit/LedOn/LedOff)
- * and blink together at 1 Hz: 500 ms on + 500 ms off.
- *
- * The LiteOS-M tick rate is 100 Hz (LOSCFG_BASE_CORE_TICK_PER_SECOND), so
- * 500 ms = 50 ticks; LOS_TaskDelay(50) on + LOS_TaskDelay(50) off gives one
- * cycle/second.
- *
- * APP_FEATURE_INIT() places LedExampleEntry into the .zinitcall.app.feature
- * init table. The bootstrap service (bootstrap_service.c, itself registered
- * via SYS_SERVICE_INIT) iterates that table on BOOT_SYS_COMPLETED -- reached
- * through OHOS_SystemInit() -> SAMGR_Bootstrap() at boot -- so the entry needs
- * no manual call, and it does not clash with the kernel testsuites' LosAppInit().
- */
-
 #include <stdio.h>
 #include "ohos_init.h"
 #include "los_task.h"
@@ -40,9 +20,9 @@
 
 #define LED_TASK_PRIO       11
 #define LED_TASK_STACK_SIZE LOSCFG_BASE_CORE_TSK_DEFAULT_STACK_SIZE
-#define LED_BLINK_TICKS     50U /* 500 ms at the 100 Hz tick rate */
+#define LED_BLINK_TICKS     500U
 
-/* LED1 (PA8, LED_GREEN) + LED2 (PE3, LED_BLUE) blink at 1 Hz, active high. */
+/* LED (PE2) blink at 1 Hz, active low. */
 static VOID *LedTask(UINT32 arg)
 {
     (void)arg;
@@ -66,7 +46,6 @@ static void LedExampleEntry(void)
     taskParam.pcName       = "LedTask";
     taskParam.usTaskPrio   = LED_TASK_PRIO;
 
-    printf("[LedExample] PA8/PE3 blink @ 1Hz\n");
     if (LOS_TaskCreate(&taskId, &taskParam) != LOS_OK) {
         printf("[LedExample] Failed to create LedTask!\n");
     }
