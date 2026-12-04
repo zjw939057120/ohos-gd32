@@ -18,6 +18,15 @@ if (ohos_kernel_type == "liteos_m") {
     modules = [
       "led",
       "uart",
+      "rtc",
+      "wdgt",
+      "rs485",
+      "key",
+      "rtt",
+      "power",
+      "cm1106s",
+      "y01v2",
+      "sc11ch20",
      ]
   }
 }

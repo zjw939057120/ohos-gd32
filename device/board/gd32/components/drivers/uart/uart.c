@@ -23,20 +23,20 @@ extern "C" {
 #endif
 #endif
 
-/* UART3 on PA0 (TX) / PA1 (RX), AF8, 9600 8N1 */
-#define CONSOLE_UART                         UART3
-#define CONSOLE_UART_RCU                     RCU_UART3
-#define CONSOLE_UART_IRQ                     UART3_IRQn
+/* USART0 on PA9 (TX) / PA10 (RX), AF7, 9600 8N1 */
+#define CONSOLE_UART                         USART0
+#define CONSOLE_UART_RCU                     RCU_USART0
+#define CONSOLE_UART_IRQ                     USART0_IRQn
 #define CONSOLE_UART_BAUD                    (9600U)
 
 #define CONSOLE_UART_GPIO_RCU                RCU_GPIOA
 #define CONSOLE_UART_PORT                    GPIOA
-#define CONSOLE_UART_TX_PIN                  GPIO_PIN_0
-#define CONSOLE_UART_RX_PIN                  GPIO_PIN_1
-#define CONSOLE_UART_AF                      GPIO_AF_8
+#define CONSOLE_UART_TX_PIN                  GPIO_PIN_9
+#define CONSOLE_UART_RX_PIN                  GPIO_PIN_10
+#define CONSOLE_UART_AF                      GPIO_AF_7
 
 /* g_shellInputEvent is defined by the kernel shell (components/shell/src/base/shmsg.c);
- * it is declared extern in uart.h and signalled from the UART3 RX interrupt. */
+ * it is declared extern in uart.h and signalled from the USART0 RX interrupt. */
 
 #if (LOSCFG_USE_SHELL == 1)
 #define RX_BUF_SIZE                     128
@@ -86,16 +86,16 @@ void UartReceiveHandler(void)
 
 void UartInit(void)
 {
-    /* enable GPIOA and UART3 clocks */
+    /* enable GPIOA and USART0 clocks */
     rcu_periph_clock_enable(CONSOLE_UART_GPIO_RCU);
     rcu_periph_clock_enable(CONSOLE_UART_RCU);
 
-    /* PA0 / PA1 -> AF8 (UART3_TX / UART3_RX) */
+    /* PA9 / PA10 -> AF7 (USART0_TX / USART0_RX) */
     gpio_af_set(CONSOLE_UART_PORT, CONSOLE_UART_AF, CONSOLE_UART_TX_PIN | CONSOLE_UART_RX_PIN);
     gpio_mode_set(CONSOLE_UART_PORT, GPIO_MODE_AF, GPIO_PUPD_PULLUP, CONSOLE_UART_TX_PIN | CONSOLE_UART_RX_PIN);
     gpio_output_options_set(CONSOLE_UART_PORT, GPIO_OTYPE_PP, GPIO_OSPEED_50MHZ, CONSOLE_UART_TX_PIN | CONSOLE_UART_RX_PIN);
 
-    /* UART3: 9600 8N1, default word length / stop bit */
+    /* USART0: 115200 8N1, default word length / stop bit */
     usart_deinit(CONSOLE_UART);
     usart_baudrate_set(CONSOLE_UART, CONSOLE_UART_BAUD);
     usart_receive_config(CONSOLE_UART, USART_RECEIVE_ENABLE);
@@ -107,7 +107,7 @@ void UartInit(void)
 
 void UartRxIrqRegister(void)
 {
-    /* NVIC + UART3 RBNE interrupt, then hook the LiteOS-M HWI */
+    /* NVIC + USART0 RBNE interrupt, then hook the LiteOS-M HWI */
     nvic_irq_enable(CONSOLE_UART_IRQ, 0, 0);
     usart_interrupt_enable(CONSOLE_UART, USART_INT_RBNE);
     (void)LOS_HwiCreate(CONSOLE_UART_IRQ, 0, 0, (HWI_PROC_FUNC)UartReceiveHandler, 0);
