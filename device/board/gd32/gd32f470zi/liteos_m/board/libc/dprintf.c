@@ -33,16 +33,30 @@ static void dputs(char const *s, int (*pFputc)(int n, FILE *cookie), void *cooki
 
 int printf(char const *fmt, ...)
 {
+#ifdef DRIVERS_USE_RTT
+  va_list ap;
+  va_start(ap, fmt);
+  int len = SEGGER_RTT_vprintf(0, fmt, &ap);
+  va_end(ap);
+  return len;
+#else
+
 #define BUFSIZE  256
     char buf[BUFSIZE] = { 0 };
     va_list ap;
     va_start(ap, fmt);
     int len = vsnprintf_s(buf, sizeof(buf), BUFSIZE - 1, fmt, ap);
     va_end(ap);
+#if (LOSCFG_USE_SHELL == 1)
     if (len > 0) {
         dputs(buf, UartPutc, 0);
     } else {
         dputs("printf error!\n", UartPutc, 0);
     }
+#else
+    Rs485Puts(buf);
+#endif
     return len;
+
+#endif    
 }
