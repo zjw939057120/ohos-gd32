@@ -13,8 +13,8 @@
  * limitations under the License.
  */
 
-#ifndef __KEY_H
-#define __KEY_H
+#ifndef __SWITCH_H
+#define __SWITCH_H
 
 #include "los_compiler.h"
 #include "board.h"
@@ -25,8 +25,8 @@ extern "C" {
 #endif
 #endif
 
-extern void KeyInit(void);
-extern uint8_t KeyGet(void);
+extern void SwitchInit(void);
+extern uint8_t SwitchGet(void);
 
 #ifdef __cplusplus
 #if __cplusplus

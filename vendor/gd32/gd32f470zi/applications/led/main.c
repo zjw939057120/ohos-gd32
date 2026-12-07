@@ -51,4 +51,6 @@ static void LedExampleEntry(void)
     }
 }
 
+#ifdef DRIVERS_USE_LED
 APP_FEATURE_INIT(LedExampleEntry);
+#endif

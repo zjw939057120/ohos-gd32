@@ -178,7 +178,11 @@ static uint32_t ModbusProcess(uint8_t *req, uint32_t reqLen)
 static VOID *Rs485Task(UINT32 arg)
 {
     uint32_t ret = 0;
-    g_modbusSlaveAddr = KeyGet();
+
+#ifdef DRIVERS_USE_SWITCH
+    SwitchInit();
+#endif
+    g_modbusSlaveAddr = SwitchGet();
     printf("device address: 0x%x\n", g_modbusSlaveAddr);
 
     while (1) {

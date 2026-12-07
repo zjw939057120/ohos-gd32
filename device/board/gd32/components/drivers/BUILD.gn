@@ -21,7 +21,7 @@ if (ohos_kernel_type == "liteos_m") {
       "rtc",
       "wdgt",
       "rs485",
-      "key",
+      "switch",
       "rtt",
       "power",
       "cm1106s",

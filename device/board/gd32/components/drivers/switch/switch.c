@@ -13,7 +13,7 @@
  * limitations under the License.
  */
 
-#include "key.h"
+#include "switch.h"
 
 /* RS485_ADDR_0: PC2 */
 #define RS485_ADDR_0_PORT           GPIOC
@@ -34,7 +34,7 @@
 #define RS485_ADDR_5_PORT           GPIOF
 #define RS485_ADDR_5_PIN            GPIO_PIN_8
 
-void KeyInit(void)
+void SwitchInit(void)
 {
     /* 使能GPIOC、GPIOF时钟 */
     rcu_periph_clock_enable(RCU_GPIOC);
@@ -49,7 +49,7 @@ void KeyInit(void)
     gpio_mode_set(RS485_ADDR_5_PORT, GPIO_MODE_INPUT, GPIO_PUPD_PULLUP, RS485_ADDR_5_PIN);
 }
 
-uint8_t KeyGet(void)
+uint8_t SwitchGet(void)
 {
     uint8_t addr = 0;
     if(gpio_input_bit_get(RS485_ADDR_0_PORT, RS485_ADDR_0_PIN) == 0) addr |= (1<<5);

@@ -32,16 +32,6 @@ unsigned int LosShellInit(void);
 extern void OHOS_SystemInit(void);
 
 void HwInit(void){
-#ifdef DRIVERS_USE_POWER
-    // 初始化电源
-    PowerInit();
-#endif
-
-#ifdef DRIVERS_USE_KEY
-    // 初始化按键
-    KeyInit();
-#endif
-
 // 初始化UART
 #if (LOSCFG_USE_SHELL == 1)
     UartInit();
@@ -52,6 +42,11 @@ void HwInit(void){
 }
 
 void HwInitAfter(void){
+#ifdef DRIVERS_USE_POWER
+    // 初始化电源
+    PowerInit();
+#endif
+
 #ifdef DRIVERS_USE_RTC
     // 初始化RTC
     RtcInit();
