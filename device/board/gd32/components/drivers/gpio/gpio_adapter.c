@@ -17,7 +17,7 @@
 #include "gpio_adapter.h"
 #include "los_interrupt.h"
 #include "los_event.h"
-#include "pin_config.h"
+#include "board.h"
 #include <sys/time.h>
 
 #ifdef __cplusplus

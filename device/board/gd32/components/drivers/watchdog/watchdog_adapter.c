@@ -17,7 +17,7 @@
 #include "watchdog_adapter.h"
 #include "los_interrupt.h"
 #include "los_event.h"
-#include "pin_config.h"
+#include "board.h"
 #include "gpio_adapter.h"
 
 #ifdef __cplusplus

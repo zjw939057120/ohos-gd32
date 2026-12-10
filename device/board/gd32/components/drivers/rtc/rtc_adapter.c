@@ -17,7 +17,7 @@
 #include "rtc_adapter.h"
 #include "los_interrupt.h"
 #include "los_event.h"
-#include "pin_config.h"
+#include "board.h"
 #include "rtc_time_hook.h"
 #include <time.h>
 

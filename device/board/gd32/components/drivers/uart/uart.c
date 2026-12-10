@@ -23,7 +23,7 @@
 #include "uart.h"
 #include "los_interrupt.h"
 #include "los_event.h"
-#include "pin_config.h"
+#include "board.h"
 
 
 #ifdef __cplusplus

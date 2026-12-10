@@ -49,7 +49,7 @@ config("public") {
 
   ldflags = [
     "-nostartfiles",
-    "-Wl,-T" + "${ohos_root_path}device/board/gd32/components/ld/gd32f470xG_flash.ld",
+    "-Wl,-T" + "${ohos_root_path}device/board/gd32/components/lds/gd32f470xG_flash.ld",
     "-nostdlib",
   ]
   if (build_xts) {

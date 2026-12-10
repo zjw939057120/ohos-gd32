@@ -22,7 +22,7 @@
 #include <stdbool.h>
 #include "los_event.h"
 #include "los_compiler.h"
-#include "pin_config.h"
+#include "board.h"
 
 #ifdef __cplusplus
 #if __cplusplus

@@ -17,7 +17,7 @@
 #include "rs485_adapter.h"
 #include "los_interrupt.h"
 #include "los_event.h"
-#include "pin_config.h"
+#include "board.h"
 #include "queue_adapter.h"
 
 #ifdef __cplusplus

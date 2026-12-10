@@ -4,7 +4,9 @@
 #include <unistd.h>
 #include <ohos_init.h>
 #include "los_task.h"
+#if (LOSCFG_NET_LWIP == 1)
 #include "lwip_adapter.h"
+#endif
 #include <sys/socket.h>
 #include <netinet/in.h>
 #include <arpa/inet.h> 

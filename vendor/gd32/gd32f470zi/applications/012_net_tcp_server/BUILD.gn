@@ -14,6 +14,7 @@
 
 import("//kernel/liteos_m/liteos.gni")
 
+module_switch = defined(LOSCFG_NET_LWIP)
 module_name = get_path_info(rebase_path("."), "name")
 kernel_module(module_name) {
   include_dirs = [ 

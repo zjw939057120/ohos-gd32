@@ -16,3 +16,11 @@ config BOARD_GD32F470ZI
     depends on SOC_GD32F470ZI
     help
         GD32F470ZI board.
+
+menu "components"
+    config COMPONENT_RS485
+        bool "rs485"
+        default y
+        help
+            Enable RS485 serial driver component.
+endmenu

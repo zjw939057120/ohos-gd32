@@ -18,7 +18,9 @@
 #include "uart.h"
 #include "los_debug.h"
 #include "gpio_adapter.h"
+#if (LOSCFG_SUPPORT_LITTLEFS == 1)
 #include "lfs_adapter.h"
+#endif
 #include "queue_adapter.h"
 #include "rs485_adapter.h"
 #include "rtc_adapter.h"
