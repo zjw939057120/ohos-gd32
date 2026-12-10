@@ -192,18 +192,6 @@ extern "C" {
 #define RS485_3_LED_GPIO_RCU        RCU_GPIOA
 #define RS485_3_LED_GPIO_PORT		GPIOA
 #define RS485_3_LED_PIN				GPIO_PIN_11
-// RS485_1_EN PB9
-#define RS485_1_EN_GPIO_RCU         RCU_GPIOB
-#define RS485_1_EN_GPIO_PORT        GPIOB
-#define RS485_1_EN_GPIO_PIN			GPIO_PIN_9
-// RS485_2_EN PB8
-#define RS485_2_EN_GPIO_RCU         RCU_GPIOB
-#define RS485_2_EN_GPIO_PORT        GPIOB
-#define RS485_2_EN_GPIO_PIN			GPIO_PIN_8
-// RS485_3_EN PD7
-#define RS485_3_EN_GPIO_RCU         RCU_GPIOD
-#define RS485_3_EN_GPIO_PORT        GPIOD
-#define RS485_3_EN_GPIO_PIN			GPIO_PIN_7
 
 #ifdef __cplusplus
 #if __cplusplus
