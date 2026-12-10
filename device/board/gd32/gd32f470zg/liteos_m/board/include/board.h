@@ -25,6 +25,9 @@
 
 #define SYSCLK_FREQ        240000000
 
+#ifdef BUILD_XTS
+#define DRIVERS_USE_RTT
+#else
 #define DRIVERS_USE_RTT
 #define DRIVERS_USE_POWER
 #define DRIVERS_USE_LED
@@ -34,5 +37,6 @@
 #define DRIVERS_USE_CM1106S
 #define DRIVERS_USE_Y01V2
 #define DRIVERS_USE_SC11CH20
+#endif
 
 #endif
