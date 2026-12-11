@@ -22,4 +22,11 @@
  * (system_clock_240m_8m_hxtal in system_gd32f4xx.c) */
 #define SYSCLK_FREQ        240000000
 
+#define DRIVER_RTT_ENABLED 1
+#define DRIVER_SHELL_ENABLED 0
+#define DRIVER_UART_0_ENABLED 1
+#define DRIVER_UART_1_ENABLED 1
+#define DRIVER_UART_2_ENABLED 1
+#define DRIVER_UART_3_ENABLED 1
+
 #endif /* _BOARD_H */

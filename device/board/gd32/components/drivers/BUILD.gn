@@ -18,6 +18,11 @@ if (ohos_kernel_type == "liteos_m") {
     modules = [
       "led",
       "uart",
+      "rtt",
+      "uart0",
+      "uart1",
+      "uart2",
+      "uart3",
      ]
   }
 }

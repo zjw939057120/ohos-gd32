@@ -28,6 +28,53 @@ unsigned int LosShellInit(void);
  */
 extern void OHOS_SystemInit(void);
 
+void HwInit(void)
+{
+    unsigned int ret;
+#if (DRIVER_SHELL_ENABLED == 1)
+    UartInit();
+#endif
+
+#if (DRIVER_UART_0_ENABLED == 1 && DRIVER_SHELL_ENABLED != 1)
+    Uart0Init();
+#endif
+#if (DRIVER_UART_1_ENABLED == 1)
+    Uart1Init();
+#endif
+#if (DRIVER_UART_2_ENABLED == 1)
+    Uart2Init();
+#endif
+#if (DRIVER_UART_3_ENABLED == 1)
+    Uart3Init();
+#endif
+}
+
+void HwInitLast(void)
+{
+    unsigned int ret;
+
+    OsShellInit();
+#if (DRIVER_SHELL_ENABLED == 1)
+    ret = LosShellInit();
+    if (ret != LOS_OK) {
+        printf("LosShellInit failed! ERROR: 0x%x\n", ret);
+    }
+
+    UartRxIrqRegister();
+#endif
+#if (DRIVER_UART_0_ENABLED == 1 && DRIVER_SHELL_ENABLED != 1)
+    Uart0RxIrqRegister();
+#endif
+#if (DRIVER_UART_1_ENABLED == 1)
+    Uart1RxIrqRegister();
+#endif
+#if (DRIVER_UART_2_ENABLED == 1)
+    Uart2RxIrqRegister();
+#endif
+#if (DRIVER_UART_3_ENABLED == 1)
+    Uart3RxIrqRegister();
+#endif
+}
 /*****************************************************************************
  Function    : main
  Description : Main function entry
@@ -39,7 +86,7 @@ LITE_OS_SEC_TEXT_INIT int main(void)
 {
     unsigned int ret;
 
-    UartInit();
+    HwInit();
 
     ret = LOS_KernelInit();
     if (ret != LOS_OK) {
@@ -47,14 +94,7 @@ LITE_OS_SEC_TEXT_INIT int main(void)
         goto EXIT;
     }
 
-    UartRxIrqRegister();
-
-#if (LOSCFG_USE_SHELL == 1)
-    ret = LosShellInit();
-    if (ret != LOS_OK) {
-        printf("LosShellInit failed! ERROR: 0x%x\n", ret);
-    }
-#endif
+    HwInitLast();
 
     /* Start OHOS auto-init (runs SYS_RUN app entries, e.g. the LED blink). */
     OHOS_SystemInit();

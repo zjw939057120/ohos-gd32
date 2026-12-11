@@ -33,6 +33,14 @@ static void dputs(char const *s, int (*pFputc)(int n, FILE *cookie), void *cooki
 
 int printf(char const *fmt, ...)
 {
+#ifdef DRIVER_RTT_ENABLED
+  va_list ap;
+  va_start(ap, fmt);
+  int len = SEGGER_RTT_vprintf(0, fmt, &ap);
+  va_end(ap);
+  return len;
+#else
+
 #define BUFSIZE  256
     char buf[BUFSIZE] = { 0 };
     va_list ap;
@@ -45,4 +53,5 @@ int printf(char const *fmt, ...)
         dputs("printf error!\n", UartPutc, 0);
     }
     return len;
+#endif
 }
