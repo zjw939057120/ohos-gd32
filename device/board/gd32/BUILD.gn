@@ -18,5 +18,6 @@ if (ohos_kernel_type == "liteos_m") {
     # board_name is the product's selected board (from vendor config.json),
     # e.g. "gd32f470zg" or "gd32f470zi". Only the selected board subdir is built.
     modules = [ board_name ]
+    modules += [ "components/drivers" ]
   }
 }

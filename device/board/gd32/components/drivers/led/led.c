@@ -14,13 +14,13 @@
  */
 
 /*
- * LED GPIO driver for GD32F470ZG.
+ * LED GPIO driver for GD32F470ZI.
  * LED1 on PA8, LED2 on PE3, both active high (high level = LED on).
  * Push-pull output, no pull-up/down, 50MHz drive. LEDs start off.
  */
 
 #include "led.h"
-#include "soc.h"
+#include "board.h"
 
 /* LED1: PA8, LED2: PE3 */
 #define LED1_PORT           GPIOA

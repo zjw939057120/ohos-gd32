@@ -27,9 +27,7 @@ kernel_module(module_name) {
 
   sources = [
     "main.c",
-    "startup_gd32f450_470.S",
-    "driver/uart.c",
-    "driver/led.c",
+    "//device/board/gd32/components/startup/startup_gd32f450_470.S",
     "libc/dprintf.c",
   ]
 
@@ -51,7 +49,7 @@ config("public") {
 
   ldflags = [
     "-nostartfiles",
-    "-Wl,-T" + rebase_path("gd32f470xG_flash.ld"),
+    "-Wl,-T" + rebase_path("//device/board/gd32/components/lds/gd32f470xG_flash.ld"),
     "-nostdlib",
   ]
 

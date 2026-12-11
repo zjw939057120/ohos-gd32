@@ -17,7 +17,7 @@
  * @ingroup kernel
  */
 
-#include "soc.h"
+#include "board.h"
 #include "stdbool.h"
 
 #ifndef _TARGET_CONFIG_H
