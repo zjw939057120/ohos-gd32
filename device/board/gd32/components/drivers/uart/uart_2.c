@@ -13,7 +13,7 @@
  * limitations under the License.
  */
 
-#include "uart0.h"
+#include "uart_2.h"
 #include "los_interrupt.h"
 #include "los_event.h"
 
@@ -23,19 +23,20 @@ extern "C" {
 #endif
 #endif
 
-/* USART0 on PA9(TX) / PA10 (RX), AF7, 9600 8N1 */
-#define UART_HW                         USART0
-#define UART_HW_RCU                     RCU_USART0
-#define UART_HW_IRQ                     USART0_IRQn
+#if (DRIVER_UART_2_ENABLED == 1)
+/* USART2 on PB10 (TX) / PB11 (RX), AF7, 9600 8N1 */
+#define UART_HW                         USART2
+#define UART_HW_RCU                     RCU_USART2
+#define UART_HW_IRQ                     USART2_IRQn
 #define UART_HW_BAUD                    (9600U)
 
-#define UART_HW_GPIO_RCU                RCU_GPIOA
-#define UART_HW_PORT                    GPIOA
-#define UART_HW_TX_PIN                  GPIO_PIN_9
-#define UART_HW_RX_PIN                  GPIO_PIN_10
+#define UART_HW_GPIO_RCU                RCU_GPIOB
+#define UART_HW_PORT                    GPIOB
+#define UART_HW_TX_PIN                  GPIO_PIN_10
+#define UART_HW_RX_PIN                  GPIO_PIN_11
 #define UART_HW_GPIO_AF                 GPIO_AF_7
 
-int32_t Uart0Putc(int32_t c, void *file)
+int32_t Uart2Putc(int32_t c, void *file)
 {
     (void)file;
     /* wait until the transmit data buffer is empty */
@@ -46,17 +47,17 @@ int32_t Uart0Putc(int32_t c, void *file)
 }
 
 
-static uint8_t rx_buf[UART_HW_0_QUEUE_MAX_NODE_SIZE];/* 接收缓冲区 */
+static uint8_t rx_buf[UART_HW_2_QUEUE_MAX_NODE_SIZE];/* 接收缓冲区 */
 static uint16_t rx_index = 0;/* 接收缓冲区索引 */
 static uint8_t rx_temp = 0;/* 接收缓冲区临时变量 */
 
-void Uart0ReceiveHandler(void)
+void Uart2ReceiveHandler(void)
 {
     if(usart_flag_get(UART_HW, USART_FLAG_RBNE) != RESET)    //判断是否接收中断标志位置位
     {      
         usart_flag_clear(UART_HW, USART_FLAG_RBNE);
         rx_temp = usart_data_receive(UART_HW);
-        if(rx_index < UART_HW_0_QUEUE_MAX_NODE_SIZE){
+        if(rx_index < UART_HW_2_QUEUE_MAX_NODE_SIZE){
             rx_buf[rx_index++] = rx_temp;    //将接收到的数据存入buf    
         }
     }
@@ -69,18 +70,16 @@ void Uart0ReceiveHandler(void)
     }
 }
 
-void Uart0Init(void)
+void Uart2Init(void)
 {
-    /* enable GPIOA and UART3 clocks */
     rcu_periph_clock_enable(UART_HW_GPIO_RCU);
     rcu_periph_clock_enable(UART_HW_RCU);
 
-    /* PA9 / PA10 -> AF7 (USART0_TX / USART0_RX) */
     gpio_af_set(UART_HW_PORT, UART_HW_GPIO_AF, UART_HW_TX_PIN | UART_HW_RX_PIN);
     gpio_mode_set(UART_HW_PORT, GPIO_MODE_AF, GPIO_PUPD_PULLUP, UART_HW_TX_PIN | UART_HW_RX_PIN);
     gpio_output_options_set(UART_HW_PORT, GPIO_OTYPE_PP, GPIO_OSPEED_50MHZ, UART_HW_TX_PIN | UART_HW_RX_PIN);
 
-    /* USART0: 9600 8N1, default word length / stop bit */
+    /* 9600 8N1, default word length / stop bit */
     usart_deinit(UART_HW);
     usart_baudrate_set(UART_HW, UART_HW_BAUD);
     usart_receive_config(UART_HW, USART_RECEIVE_ENABLE);
@@ -89,15 +88,16 @@ void Uart0Init(void)
 
 }
 
-void Uart0RxIrqRegister(void)
+void Uart2RxIrqRegister(void)
 {
-    /* NVIC + USART0 RBNE interrupt, then hook the LiteOS-M HWI */
+    /* NVIC + RBNE interrupt, then hook the LiteOS-M HWI */
     nvic_irq_enable(UART_HW_IRQ, 0, 0);
     usart_interrupt_enable(UART_HW, USART_INT_RBNE);
     usart_interrupt_enable(UART_HW, USART_INT_IDLE);
-    (void)LOS_HwiCreate(UART_HW_IRQ, 0, 0, (HWI_PROC_FUNC)Uart0ReceiveHandler, 0);
+    (void)LOS_HwiCreate(UART_HW_IRQ, 0, 0, (HWI_PROC_FUNC)Uart2ReceiveHandler, 0);
 }
 
+#endif
 #ifdef __cplusplus
 #if __cplusplus
 }

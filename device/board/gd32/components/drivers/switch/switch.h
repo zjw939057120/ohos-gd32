@@ -13,11 +13,12 @@
  * limitations under the License.
  */
 
-#ifndef _UART1_H
-#define _UART1_H
+#ifndef _SWITCH_H
+#define _SWITCH_H
 
 #include "los_event.h"
 #include "los_compiler.h"
+#include "board.h"
 
 #ifdef __cplusplus
 #if __cplusplus
@@ -25,17 +26,15 @@ extern "C" {
 #endif
 #endif
 
-extern VOID Uart1Init(VOID);
-extern INT32 Uart1Putc(INT32 c, VOID *file);
-extern INT32 Uart1Getc(VOID);
-extern VOID Uart1RxIrqRegister(VOID);
+void SwitchInit(void);
 
-#define UART_HW_1_QUEUE_MAX_LEN 10
-#define UART_HW_1_QUEUE_MAX_NODE_SIZE 10
+uint8_t SwitchGet(void);
+
+
 
 #ifdef __cplusplus
 #if __cplusplus
 }
 #endif /* __cplusplus */
 #endif /* __cplusplus */
-#endif /* _UART0_H */
+#endif /* _SWITCH_H */

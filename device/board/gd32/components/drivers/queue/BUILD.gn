@@ -16,7 +16,7 @@ if (ohos_kernel_type == "liteos_m") {
   module_name = get_path_info(rebase_path("."), "name")
   kernel_module(module_name) {
     sources = [
-    "uart3.c",
+    "queue.c",
   ]
   }
 

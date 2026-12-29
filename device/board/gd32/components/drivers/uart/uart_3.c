@@ -13,7 +13,7 @@
  * limitations under the License.
  */
 
-#include "uart3.h"
+#include "uart_3.h"
 #include "los_interrupt.h"
 #include "los_event.h"
 
@@ -23,6 +23,7 @@ extern "C" {
 #endif
 #endif
 
+#if (DRIVER_UART_3_ENABLED == 1)
 /* UART3 on PA0 (TX) / PA1 (RX), AF8, 9600 8N1 */
 #define UART_HW                         UART3
 #define UART_HW_RCU                     RCU_UART3
@@ -71,16 +72,14 @@ void Uart3ReceiveHandler(void)
 
 void Uart3Init(void)
 {
-    /* enable GPIOA and UART3 clocks */
     rcu_periph_clock_enable(UART_HW_GPIO_RCU);
     rcu_periph_clock_enable(UART_HW_RCU);
 
-    /* PA0 / PA1 -> AF8 (UART3_TX / UART3_RX) */
     gpio_af_set(UART_HW_PORT, UART_HW_GPIO_AF, UART_HW_TX_PIN | UART_HW_RX_PIN);
     gpio_mode_set(UART_HW_PORT, GPIO_MODE_AF, GPIO_PUPD_PULLUP, UART_HW_TX_PIN | UART_HW_RX_PIN);
     gpio_output_options_set(UART_HW_PORT, GPIO_OTYPE_PP, GPIO_OSPEED_50MHZ, UART_HW_TX_PIN | UART_HW_RX_PIN);
 
-    /* UART3: 9600 8N1, default word length / stop bit */
+    /* 9600 8N1, default word length / stop bit */
     usart_deinit(UART_HW);
     usart_baudrate_set(UART_HW, UART_HW_BAUD);
     usart_receive_config(UART_HW, USART_RECEIVE_ENABLE);
@@ -91,13 +90,14 @@ void Uart3Init(void)
 
 void Uart3RxIrqRegister(void)
 {
-    /* NVIC + UART3 RBNE interrupt, then hook the LiteOS-M HWI */
+    /* NVIC + RBNE interrupt, then hook the LiteOS-M HWI */
     nvic_irq_enable(UART_HW_IRQ, 0, 0);
     usart_interrupt_enable(UART_HW, USART_INT_RBNE);
     usart_interrupt_enable(UART_HW, USART_INT_IDLE);
     (void)LOS_HwiCreate(UART_HW_IRQ, 0, 0, (HWI_PROC_FUNC)Uart3ReceiveHandler, 0);
 }
 
+#endif
 #ifdef __cplusplus
 #if __cplusplus
 }

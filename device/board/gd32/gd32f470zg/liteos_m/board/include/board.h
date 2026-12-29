@@ -16,6 +16,8 @@
 #ifndef _BOARD_H
 #define _BOARD_H
 
+#include <stdint.h>
+#include <stdbool.h>
 #include "gd32f4xx.h"
 
 /* GD32F470ZI system clock: 240MHz from 8MHz HXTAL
@@ -24,6 +26,10 @@
 
 #define DRIVER_RTT_ENABLED 1
 #define DRIVER_SHELL_ENABLED 0
+#define DRIVER_RTC_ENABLED 1
+#define DRIVER_SENSOR_POWER_ENABLED 1
+#define DRIVER_SWITCH_ENABLED 1
+#define DRIVER_RS485_EN_ENABLED 1
 #define DRIVER_UART_0_ENABLED 1
 #define DRIVER_UART_1_ENABLED 1
 #define DRIVER_UART_2_ENABLED 1

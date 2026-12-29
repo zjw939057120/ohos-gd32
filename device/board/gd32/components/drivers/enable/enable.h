@@ -13,11 +13,12 @@
  * limitations under the License.
  */
 
-#ifndef _UART3_H
-#define _UART3_H
+#ifndef _ENABLE_H
+#define _ENABLE_H
 
 #include "los_event.h"
 #include "los_compiler.h"
+#include "board.h"
 
 #ifdef __cplusplus
 #if __cplusplus
@@ -25,17 +26,15 @@ extern "C" {
 #endif
 #endif
 
-extern VOID Uart3Init(VOID);
-extern INT32 Uart3Putc(INT32 c, VOID *file);
-extern INT32 Uart3Getc(VOID);
-extern VOID Uart3RxIrqRegister(VOID);
+    //传感器电源使能
+void SensorPowerEnable(void);
 
-#define UART_HW_3_QUEUE_MAX_LEN 10
-#define UART_HW_3_QUEUE_MAX_NODE_SIZE 10
+void Rs485EnInit(void);
+void Rs485En(bool set);
 
 #ifdef __cplusplus
 #if __cplusplus
 }
 #endif /* __cplusplus */
 #endif /* __cplusplus */
-#endif /* _UART0_H */
+#endif /* _ENABLE_H */

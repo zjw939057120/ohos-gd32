@@ -19,10 +19,11 @@ if (ohos_kernel_type == "liteos_m") {
       "led",
       "uart",
       "rtt",
-      "uart0",
-      "uart1",
-      "uart2",
-      "uart3",
+      "enable",
+      "switch",
+      "queue",
+      "rtc",
+      "wdgt",
      ]
   }
 }

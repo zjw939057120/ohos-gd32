@@ -13,11 +13,12 @@
  * limitations under the License.
  */
 
-#ifndef _UART0_H
-#define _UART0_H
+#ifndef _WDGT_H
+#define _WDGT_H
 
 #include "los_event.h"
 #include "los_compiler.h"
+#include "board.h"
 
 #ifdef __cplusplus
 #if __cplusplus
@@ -25,17 +26,11 @@ extern "C" {
 #endif
 #endif
 
-extern VOID Uart0Init(VOID);
-extern INT32 Uart0Putc(INT32 c, VOID *file);
-extern INT32 Uart0Getc(VOID);
-extern VOID Uart0RxIrqRegister(VOID);
-
-#define UART_HW_0_QUEUE_MAX_LEN 10
-#define UART_HW_0_QUEUE_MAX_NODE_SIZE 10
+void WdgtInit(void);
 
 #ifdef __cplusplus
 #if __cplusplus
 }
 #endif /* __cplusplus */
 #endif /* __cplusplus */
-#endif /* _UART0_H */
+#endif /* _WDGT_H */

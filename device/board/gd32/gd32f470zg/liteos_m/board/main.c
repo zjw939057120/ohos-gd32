@@ -17,6 +17,7 @@
 #include "los_config.h"
 #include "uart.h"
 #include "los_debug.h"
+#include "board.h"
 
 unsigned int LosShellInit(void);
 
@@ -30,21 +31,31 @@ extern void OHOS_SystemInit(void);
 
 void HwInit(void)
 {
-    unsigned int ret;
+    printf("Build Date: %s\n",__DATE__);
+    printf("Build Time: %s\n",__TIME__);
+
 #if (DRIVER_SHELL_ENABLED == 1)
+    // 初始化UART
     UartInit();
 #endif
-
-#if (DRIVER_UART_0_ENABLED == 1 && DRIVER_SHELL_ENABLED != 1)
+#if (DRIVER_RS485_EN_ENABLED == 1)
+    // 初始化RS485使能
+    Rs485EnInit();
+#endif
+#if (DRIVER_UART_0_ENABLED == 1)
+    // 初始化UART0
     Uart0Init();
 #endif
 #if (DRIVER_UART_1_ENABLED == 1)
+    // 初始化UART1
     Uart1Init();
 #endif
 #if (DRIVER_UART_2_ENABLED == 1)
+    // 初始化UART2
     Uart2Init();
 #endif
 #if (DRIVER_UART_3_ENABLED == 1)
+    // 初始化UART3
     Uart3Init();
 #endif
 }
@@ -52,27 +63,46 @@ void HwInit(void)
 void HwInitLast(void)
 {
     unsigned int ret;
-
+    // 初始化Wdgt任务
+    WdgtInit();
+#if (DRIVER_RTC_ENABLED == 1)
+    // 初始化RTC
+    RtcInit();
+#endif
+    // 初始化shell
     OsShellInit();
 #if (DRIVER_SHELL_ENABLED == 1)
+    // 初始化shell
     ret = LosShellInit();
     if (ret != LOS_OK) {
         printf("LosShellInit failed! ERROR: 0x%x\n", ret);
     }
-
+    // 初始化UART接收中断
     UartRxIrqRegister();
 #endif
-#if (DRIVER_UART_0_ENABLED == 1 && DRIVER_SHELL_ENABLED != 1)
+#if (DRIVER_UART_0_ENABLED == 1)
+    // 初始化UART0接收中断
     Uart0RxIrqRegister();
 #endif
 #if (DRIVER_UART_1_ENABLED == 1)
+    // 初始化UART1接收中断
     Uart1RxIrqRegister();
 #endif
 #if (DRIVER_UART_2_ENABLED == 1)
+    // 初始化UART2接收中断
     Uart2RxIrqRegister();
 #endif
 #if (DRIVER_UART_3_ENABLED == 1)
+    // 初始化UART3接收中断
     Uart3RxIrqRegister();
+#endif
+#if (DRIVER_SENSOR_POWER_ENABLED == 1)
+    // 初始化传感器电源使能
+    SensorPowerEnable();
+#endif
+#if (DRIVER_SWITCH_ENABLED == 1)
+    // 初始化开关
+    SwitchInit();
 #endif
 }
 /*****************************************************************************
