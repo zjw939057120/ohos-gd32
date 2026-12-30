@@ -26,6 +26,50 @@ extern "C" {
 #endif
 #endif
 
+void QueueInit(void);
+
+#define QUEUE_QUEUE_MAX_LEN_0 10
+#define QUEUE_QUEUE_MAX_NODE_SIZE_0 10
+
+extern uint32_t Queue0Init(void);
+extern uint32_t Queue0Put(uint8_t *bufferAddr, uint32_t bufferSize,bool sync);
+extern uint32_t Queue0Get(uint8_t *bufferAddr,uint32_t *bufferSize,bool sync);
+
+#define QUEUE_QUEUE_MAX_LEN_1 10
+#define QUEUE_QUEUE_MAX_NODE_SIZE_1 10
+
+extern uint32_t Queue1Init(void);
+extern uint32_t Queue1Put(uint8_t *bufferAddr, uint32_t bufferSize,bool sync);
+extern uint32_t Queue1Get(uint8_t *bufferAddr,uint32_t *bufferSize,bool sync);
+
+#define QUEUE_QUEUE_MAX_LEN_2 10
+#define QUEUE_QUEUE_MAX_NODE_SIZE_2 10
+
+extern uint32_t Queue2Init(void);
+extern uint32_t Queue2Put(uint8_t *bufferAddr, uint32_t bufferSize,bool sync);
+extern uint32_t Queue2Get(uint8_t *bufferAddr,uint32_t *bufferSize,bool sync);
+
+#define QUEUE_QUEUE_MAX_LEN_3 10
+#define QUEUE_QUEUE_MAX_NODE_SIZE_3 10
+
+extern uint32_t Queue3Init(void);
+extern uint32_t Queue3Put(uint8_t *bufferAddr, uint32_t bufferSize,bool sync);
+extern uint32_t Queue3Get(uint8_t *bufferAddr,uint32_t *bufferSize,bool sync);
+
+#define QUEUE_QUEUE_MAX_LEN_4 10
+#define QUEUE_QUEUE_MAX_NODE_SIZE_4 10
+
+extern uint32_t Queue4Init(void);
+extern uint32_t Queue4Put(uint8_t *bufferAddr, uint32_t bufferSize,bool sync);
+extern uint32_t Queue4Get(uint8_t *bufferAddr,uint32_t *bufferSize,bool sync);
+
+#define QUEUE_QUEUE_MAX_LEN_5 10
+#define QUEUE_QUEUE_MAX_NODE_SIZE_5 10
+
+extern uint32_t Queue5Init(void);
+extern uint32_t Queue5Put(uint8_t *bufferAddr, uint32_t bufferSize,bool sync);
+extern uint32_t Queue5Get(uint8_t *bufferAddr,uint32_t *bufferSize,bool sync);
+
 #ifdef __cplusplus
 #if __cplusplus
 }

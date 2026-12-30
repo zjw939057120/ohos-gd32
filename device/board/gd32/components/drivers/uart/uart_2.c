@@ -65,7 +65,12 @@ void Uart2ReceiveHandler(void)
     {
         // 清空空闲中断标志位
         usart_data_receive(UART_HW);
-        printf("%s %d\n", __func__, rx_index);
+#if (DRIVER_QUEUE_2_ENABLED == 1)
+         uint32_t ret = Queue2Put(rx_buf, rx_index, false);
+         if(ret != LOS_OK){
+            printf("Queue2Put failed! ERROR: 0x%x\n", ret);
+         }
+#endif
         rx_index = 0;
     }
 }

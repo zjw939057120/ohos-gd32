@@ -82,6 +82,9 @@ void HwInitLast(void)
     // 初始化UART接收中断
     UartRxIrqRegister();
 #endif
+
+    // 初始化队列
+    QueueInit();
 #if (DRIVER_UART_0_ENABLED == 1)
     // 初始化UART0接收中断
     Uart0RxIrqRegister();
