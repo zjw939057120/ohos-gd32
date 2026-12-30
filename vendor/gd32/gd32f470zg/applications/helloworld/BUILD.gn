@@ -19,7 +19,9 @@ import("//kernel/liteos_m/liteos.gni")
 # the bootstrap service (BOOT_SYS_COMPLETED) during OHOS_SystemInit() at boot.
 # los_task.h reaches this module via the kernel :public config chain
 # (kernel_module set_defaults -> kernel:public).
-kernel_module("helloworld") {
+
+module_name = get_path_info(rebase_path("."), "name")
+kernel_module(module_name) {
   sources = [ "helloworld.c" ]
 
   include_dirs = [

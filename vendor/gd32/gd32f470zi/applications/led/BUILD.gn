@@ -18,7 +18,9 @@ import("//kernel/liteos_m/liteos.gni")
 # The entry is launched by the bootstrap service (BOOT_SYS_COMPLETED) during
 # OHOS_SystemInit() at boot, so no module_switch gating is required -- it does
 # not define LosAppInit and cannot clash with the kernel testsuites.
-kernel_module("led_app") {
+
+module_name = get_path_info(rebase_path("."), "name")
+kernel_module(module_name) {
   sources = [ "led_app.c" ]
 
   include_dirs = [
