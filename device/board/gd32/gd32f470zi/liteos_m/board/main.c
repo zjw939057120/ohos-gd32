@@ -13,6 +13,8 @@
  * limitations under the License.
  */
 
+#include "core_main.h"
+#include <ohos_init.h>
 #include <stdio.h>
 #include "los_config.h"
 #include "uart.h"
@@ -31,8 +33,7 @@ extern void OHOS_SystemInit(void);
 
 void HwInit(void)
 {
-    printf("Build Date: %s\n",__DATE__);
-    printf("Build Time: %s\n",__TIME__);
+    printf("Build Time: %s %s\n",__DATE__,__TIME__);
 
 #if (DRIVER_SHELL_ENABLED == 1)
     // 初始化UART
@@ -63,14 +64,15 @@ void HwInit(void)
 void HwInitLast(void)
 {
     unsigned int ret;
-    // 初始化Wdgt任务
+    // 初始化shell
+    OsShellInit();
+#if (DRIVER_WDGT_ENABLED == 1)
     WdgtInit();
+#endif
 #if (DRIVER_RTC_ENABLED == 1)
     // 初始化RTC
     RtcInit();
 #endif
-    // 初始化shell
-    OsShellInit();
 #if (DRIVER_SHELL_ENABLED == 1)
     // 初始化shell
     ret = LosShellInit();
@@ -125,6 +127,15 @@ LITE_OS_SEC_TEXT_INIT int main(void)
     }
 
     HwInitLast();
+
+    // 初始化SAMGR
+    SAMGR_Bootstrap();
+    // 初始化参数服务
+    LiteParamService();
+    // 初始化应用服务
+    MODULE_INIT(app_service);
+    // 初始化应用特征
+    MODULE_INIT(app_feature);
 
     /* Start OHOS auto-init (runs SYS_RUN app entries, e.g. the LED blink). */
     OHOS_SystemInit();

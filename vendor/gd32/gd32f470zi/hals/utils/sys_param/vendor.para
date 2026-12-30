@@ -1,4 +1,4 @@
-# Copyright (c) 2021-2022 Huawei Device Co., Ltd.
+# Copyright (C) 2026 HiHope Open Source Organization .
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
 # You may obtain a copy of the License at
@@ -11,30 +11,32 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-const.build.characteristics=****
+const.product.devicetype=Smart Gateway
 
-const.product.manufacturer=****
+const.build.characteristics=Smart Gateway
 
-const.product.brand=****
+const.product.manufacturer=ShanghaiYuankong
 
-const.product.name=****
+const.product.brand=YUKON
 
-const.build.product=****
+const.product.name=VAV Controller
 
-const.product.model=****
+const.build.product=YKEMC-VAV
 
-const.software.model=****
+const.product.hardwareversion=V2_0_1
 
-const.product.hardwareversion=****
+const.product.model=YKEMC-VAV/CAV
 
-const.product.hardwareprofile="aout:true,display:true"
+const.software.model=YKEMC-VAV/CAV
+
+const.product.hardwareprofile="aout:true,display:false"
 
 const.ohos.serial=1234567890
 
 const.product.bootloader.version=bootloader
 
-const.product.cpu.abilist=****
+const.product.cpu.abilist=arm-none-eabi
 
-const.product.software.version="OpenHarmony 1.0.1"
+const.product.software.version=1.0.0.0
 
 const.product.firstapiversion=1

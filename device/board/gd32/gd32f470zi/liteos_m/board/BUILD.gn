@@ -53,6 +53,23 @@ config("public") {
     "-nostdlib",
   ]
 
+  if (build_xts == true) {
+    ldflags += [
+      "-L./libs",
+      "-Wl,--whole-archive",
+      "-lhctest",
+      "-lmodule_ActsBootstrapTest",
+      "-lmodule_ActsHieventLiteTest",
+      "-lmodule_ActsDfxFuncTest",
+      "-lmodule_ActsSamgrTest",
+      "-lhuks_test_common",
+      "-lbroadcast",
+      "-lmodule_ActsParameterTest",
+      "-Wl,--no-whole-archive",
+    ]
+    defines = [ "BUILD_XTS=1" ]
+  }
+
   libs = [
     "nosys",
     "gcc",
