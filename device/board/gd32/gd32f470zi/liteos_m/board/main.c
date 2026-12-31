@@ -20,6 +20,7 @@
 #include "uart.h"
 #include "los_debug.h"
 #include "board.h"
+#include "SEGGER_RTT.h"
 
 unsigned int LosShellInit(void);
 
@@ -33,6 +34,11 @@ extern void OHOS_SystemInit(void);
 
 void HwInit(void)
 {
+#if (BUILD_XTS == 1)
+    SEGGER_RTT_ConfigUpBuffer(0, NULL, NULL, 0, SEGGER_RTT_MODE_BLOCK_IF_FIFO_FULL);
+#else
+    SEGGER_RTT_ConfigUpBuffer(0, NULL, NULL, 0, SEGGER_RTT_MODE_NO_BLOCK_TRIM);
+#endif
     printf("Build Time: %s %s\n",__DATE__,__TIME__);
 
 #if (DRIVER_SHELL_ENABLED == 1)

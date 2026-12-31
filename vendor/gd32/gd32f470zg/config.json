@@ -55,7 +55,7 @@
         "components": [
           { "component": "product_gd32f470zg", "features":[] }
         ]
-     },
+      },
       {
       "subsystem": "xts",
       "components": [
@@ -67,6 +67,12 @@
         },
         { "component": "tools", "features":[] },
         { "component": "device_attest_lite", "features":[] }
+      ]
+    },
+    {
+      "subsystem": "developtools",
+      "components": [
+        { "component": "syscap_codec", "features":[] }
       ]
     }
     ],
